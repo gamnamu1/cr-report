@@ -72,7 +72,13 @@ export default function DeclarationPage() {
             ].join(" ")}
           >
             <p className="text-[#446297] opacity-[0.92]">
-              지식·정보, 인류의 유산, AI, 독점, 질서, 재구축, 빈곤한 상상력,
+              지식·정보, 인류의 유산, AI,{" "}
+              <Link
+                href="/declaration/essay"
+                className="underline decoration-dotted underline-offset-4 hover:text-navy-800 focus-visible:rounded focus-visible:outline focus-visible:outline-amber-500"
+              >
+                독점, 질서, 재구축
+              </Link>, 빈곤한 상상력,
               고정관념, 교육과 미디어… 언론…{" "}
               <DeclarationAudio />
             </p>
