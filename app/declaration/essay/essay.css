@@ -1,0 +1,244 @@
+/* 선언문의 본문 폭, 글자와 여백. 이 페이지 밖에는 적용하지 않습니다. */
+.crEssay {
+  --ink: #243b53;
+  --accent: #446297;
+  --link: #486581;
+  --muted: #536779;
+  --line: #d9e2ec;
+  --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+  box-sizing: border-box;
+  margin: 0 auto;
+  max-width: 43rem;
+  padding: 4rem 1.25rem 5rem;
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.crEssay *, .crEssay *::after, .crEssay *::before {box-sizing: border-box}
+.crEssay h1, .crEssay h2, .crEssay h3, .crEssay h4, .crEssay h5, .crEssay p, .crEssay ul, .crEssay ol {margin: 0; padding: 0}
+.crEssay button, .crEssay .notes summary, .crEssay a {touch-action: manipulation}
+.crEssay button {background: none; border: 0; margin: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; letter-spacing: inherit}
+.crEssay a {color: var(--link); text-decoration: none}
+.crEssay a:hover {color: var(--ink)}
+.crEssay :focus-visible {outline: 3px solid #f59e0b; outline-offset: 2px; border-radius: 4px}
+.crEssay article {font-size: 18.5px; font-weight: 400; line-height: 2.10; letter-spacing: -.020em}
+.crEssay h1 {font-size: 1.20em; line-height: 1.75; letter-spacing: -.02em; color: var(--accent); font-weight: 600}
+.crEssay h1 > span {white-space: nowrap}
+.crEssay .chapter h2 {
+  display: flex; align-items: center;
+  margin: 1.9em 0 .94em;
+  color: rgba(0, 0, 0, 0.40);
+  font: italic 24px/1.3 Georgia, serif;
+  letter-spacing: -.018em;
+}
+.crEssay .chapter:first-of-type h2 {margin-top: 1.4em}
+.crEssay .chapter p + p {margin-top: 1.5em}
+.crEssay .chapter p.pause {text-align: center; color: var(--muted); margin-top: .8em; line-height: 1.1; break-after: avoid; break-before: avoid}
+.crEssay .chapter p.pause + p {margin-top: .8em; break-inside: avoid}
+.crEssay .chapter:last-of-type p:last-child {color: var(--accent); font-weight: 600; opacity: .95}
+
+/* 선언문 낭독 버튼과 같은 크기, 아이콘, 색과 재생 상태 */
+.crEssay .endWithAudio {white-space: nowrap}
+.crEssay .mediaButton {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.68rem; height: 1.68rem; padding: 0; position: relative; flex: none;
+  border-radius: 50%; border: 1px solid #bcccdc; background: #fff; color: #486581;
+  transition: border-color 150ms, color 150ms;
+}
+.crEssay .listenButton {margin-left: .3rem; vertical-align: -.32rem}
+.crEssay .mediaButton:hover {border-color: #627d98; color: #243b53}
+.crEssay .mediaButton[aria-pressed="true"] {border-color: #9fb3c8; background: #f0f4f8; color: #334e68}
+.crEssay .mediaButton svg {width: .84rem; height: .84rem; display: block; fill: currentColor}
+.crEssay .listenButton[aria-pressed="false"] .pauseIcon,
+.crEssay .listenButton[aria-pressed="true"] .speakerIcon {display: none}
+.crEssay .videoRow {display: flex; margin-top: .92em; align-items: center; break-before: avoid}
+.crEssay .videoRow svg {width: .94rem; height: .94rem}
+.crEssay .mediaStatus {display: block; color: var(--link); font: .85rem/1.6 var(--sans); letter-spacing: normal}
+.crEssay .mediaStatus:not(:empty) {margin-top: .65rem}
+.crEssay .mediaStatus:empty {position: absolute; width: 1px; height: 1px; overflow: hidden}
+/* 영상만 화면 중앙에 띄웁니다. 위아래 44px씩은 닫기 버튼 자리로 비워 둡니다. */
+.crEssay .videoDialog {
+  width: min(58.5rem, 94vw - 1.5rem, (100vh - 88px) * 16 / 9);
+  width: min(58.5rem, 94vw - 1.5rem, (100dvh - 88px) * 16 / 9);
+  max-width: none; max-height: none; margin: auto; padding: 0; overflow: visible;
+  border: 0; border-radius: 0; box-shadow: none; background: none;
+}
+.crEssay .videoDialog::backdrop {background: rgba(0, 0, 0, .82)}
+.crEssay .videoMount {width: 100%; aspect-ratio: 16 / 9; background: #000}
+.crEssay .videoMount iframe {display: block; width: 100%; height: 100%; border: 0; border-radius: 0}
+/* 누르는 영역 44px 가운데에 22px 아이콘: 영상과 11px 떨어지고 오른쪽 끝이 맞습니다. */
+.crEssay .videoDialog .dismiss {
+  top: -44px; right: -11px; width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; opacity: .75; transition: opacity 150ms;
+}
+.crEssay .videoDialog .dismiss svg {display: block; width: 22px; height: 22px}
+.crEssay .videoDialog .dismiss:hover, .crEssay .videoDialog .dismiss:focus-visible {opacity: 1}
+.crEssay .videoDialog .dismiss:focus-visible {outline: 1.5px solid #fff; outline-offset: -5px; border-radius: 0}
+@media (pointer: coarse) {
+  .crEssay .mediaButton::after {content: ""; position: absolute; inset: -.55rem; border-radius: 50%}
+}
+@media (prefers-reduced-motion: reduce) {.crEssay .mediaButton, .crEssay .videoDialog .dismiss {transition: none}}
+@media print {
+  .crEssay .mediaButton, .crEssay .mediaStatus, .crEssay .videoRow, .crEssay .videoDialog {display: none !important}
+  .crEssay .endWithAudio {white-space: normal}
+}
+
+/* 문장 안의 풀이와 미주 번호는 행간을 바꾸지 않습니다. */
+.crEssay .term {
+  display: inline; vertical-align: baseline; text-align: left; line-height: inherit;
+  text-decoration-line: underline; text-decoration-style: dotted;
+  text-decoration-color: #768da8; text-decoration-thickness: 1.5px; text-underline-offset: .23em;
+}
+.crEssay .term:hover, .crEssay .term[aria-expanded=true] {color: var(--accent); background: #e7edf5}
+.crEssay sup {position: static; font: 600 .73em/0 var(--sans); vertical-align: super}
+.crEssay .ref {position: relative; padding: 0 .2em; color: var(--accent)}
+.crEssay .ref::before {content: ""; position: absolute; top: -.4em; bottom: -.4em; left: -.25em; right: -.25em}
+.crEssay .ref:hover, .crEssay .bottom a:hover, .crEssay .return:hover {text-decoration: underline; text-underline-offset: .22em}
+.crEssay .tip {
+  position: fixed; z-index: 50; width: calc(100% - 24px); max-width: 362px;
+  max-height: 75vh; overflow: auto; padding: 19px 22px 21px;
+  background: #fff; border-radius: 8px; border: 1px solid #d3dde7;
+  box-shadow: 0 6px 30px #20364d21; font: 14.5px/1.76 var(--sans); letter-spacing: -.01em;
+}
+.crEssay .tip[hidden] {display: none}
+.crEssay .tip h3 {font: 700 15px/1.76 var(--sans); color: var(--accent); margin: 0 20px 8px 0}
+.crEssay .tip p {margin: 8px 0 0}
+.crEssay .dismiss {position: absolute; top: 5px; right: 5px; width: 38px; height: 38px; font-size: 22px; color: var(--muted)}
+
+/* 미주의 첫 가는 선까지 종전 여백의 1.5배를 둡니다. */
+.crEssay .notes {margin-top: 87px; font-family: var(--sans); letter-spacing: -.014em}
+.crEssay .notes details {border-top: 1px solid var(--line); scroll-margin-top: 14px}
+.crEssay .notes details:last-of-type {border-bottom: 1px solid var(--line)}
+.crEssay .notes summary {
+  cursor: pointer; display: grid; grid-template-columns: 23px 1fr 18px;
+  align-items: center; gap: 5px; list-style: none; font-size: 16px; line-height: 1.6;
+  padding: 17px 0; color: var(--ink); font-weight: 400; scroll-margin-top: 14px;
+}
+.crEssay .notes summary::-webkit-details-marker {display: none}
+.crEssay .notes summary::marker {content: ""}
+.crEssay .notes summary:hover, .crEssay .notes details[open] > summary {color: var(--accent)}
+.crEssay .seq, .crEssay .num {font: 400 14px/1.6 var(--sans); color: var(--link); font-variant-numeric: tabular-nums}
+.crEssay .notes summary i {display: block; width: 18px; height: 18px; position: relative}
+.crEssay .notes summary i::before, .crEssay .notes summary i::after {content: ""; position: absolute; top: 8px; left: 1px; width: 16px; height: 1.5px; background: var(--accent)}
+.crEssay .notes summary i::after {transform: rotate(90deg)}
+.crEssay .notes details[open] summary i::after {content: none}
+.crEssay .inner {font-weight: 400; font-size: 16px; line-height: 1.95; padding: 0 0 24px}
+.crEssay .inner > p {margin: 0 0 1.1em}
+.crEssay .bar {display: flex; justify-content: flex-end; margin: 0 0 15px}
+.crEssay .return, .crEssay .bottom a {display: inline-block; font: 14px/1.6 var(--sans); padding: 5px 0}
+.crEssay .inner > p:last-child, .crEssay .entry p:last-child {margin-bottom: 0}
+.crEssay .entries .entry:last-child {padding-bottom: 0}
+/* 겹쳐 흐려지지 않도록 표제, 설명, 목록에 각각 한 번만 적용합니다. */
+.crEssay .notes summary, .crEssay .inner > p, .crEssay .entries {opacity: .8}
+.crEssay .return {opacity: .3}
+.crEssay .return:hover, .crEssay .return:focus, .crEssay .return:active,
+.crEssay .notes summary:hover, .crEssay .notes summary:focus-visible {opacity: 1}
+@media (prefers-contrast: more), (forced-colors: active), print {
+  .crEssay .notes summary, .crEssay .inner > p, .crEssay .entries, .crEssay .return {opacity: 1}
+}
+.crEssay .noteDivider {
+  width: 1.65em;
+  margin: 2.8em 0;
+  border-top: 1px solid var(--muted);
+  opacity: .65;
+  break-after: avoid;
+}
+.crEssay .entries {margin: 0; list-style: none}
+.crEssay .entry:first-child {padding-top: 0; border-top: 0}
+.crEssay .entry .inlineSource {
+  color: var(--accent); text-decoration-line: underline; text-decoration-thickness: 1px;
+  text-underline-offset: .2em; text-decoration-color: #8298b0;
+}
+.crEssay .entry .inlineSource:hover, .crEssay .entry .inlineSource:focus-visible {
+  color: var(--ink); text-decoration-color: currentColor;
+}
+.crEssay .entry {padding: 21px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1.5rem minmax(0,1fr); gap: 5px}
+.crEssay .entry h3 {break-after: avoid; text-wrap: balance; color: var(--accent); font: 400 17px/1.6 var(--sans); margin: 0 0 5px}
+.crEssay .entry p {font-size: 16px; line-height: 1.85; margin-bottom: 9px}
+/* 출처 기호가 설명의 끝말과 함께 줄을 넘도록 합니다. */
+.crEssay .sourceTail {white-space: nowrap}
+.crEssay .entry .sourceLink {
+  position: relative; margin-inline-start: .32em; font-size: 80%; line-height: 1;
+  font-weight: 400; font-variant-emoji: text; color: inherit; opacity: .5;
+  text-decoration: none;
+}
+.crEssay .entry .sourceLink::after {
+  content: ""; position: absolute; width: 24px; height: 24px;
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+}
+.crEssay .entry .sourceLink:hover, .crEssay .entry .sourceLink:focus-visible,
+.crEssay .entry .sourceLink:active {opacity: 1}
+@media (prefers-contrast: more), (forced-colors: active) {
+  .crEssay .entry .sourceLink {opacity: 1}
+}
+@media print {.crEssay .entry .sourceLink {display: none}}
+.crEssay .bottom {margin-top: 2rem; display: flex; justify-content: flex-end}
+.crEssay .bottom a {opacity: .55; padding: 11px 0 11px 12px}
+.crEssay .bottom a:hover, .crEssay .bottom a:focus, .crEssay .bottom a:active {opacity: 1; color: var(--ink)}
+@media (prefers-contrast: more), (forced-colors: active) {
+  .crEssay .bottom a {opacity: 1}
+}
+@media (min-width: 640px) {
+  .crEssay {padding-left: 1.5rem; padding-right: 1.5rem}
+  .crEssay article {font-size: 20px}
+  .crEssay .chapter h2 {font-size: 27px; margin-top: 2.3em}
+  .crEssay .notes {margin-top: 126px}
+  .crEssay .notes summary {grid-template-columns: 29px 1fr 19px; gap: 10px; padding: 20px 2px; font-size: 17.5px}
+  .crEssay .seq, .crEssay .num {font-size: 16px}
+  .crEssay .inner {font-size: 17px; padding: 0 2px 35px}
+  .crEssay .entry {grid-template-columns: 1.9rem minmax(0,1fr); gap: 6px}
+  .crEssay .tip {font-size: 15px}
+}
+@media print {
+  .crEssay {padding: 0}
+  .crEssay .bar, .crEssay .bottom, .crEssay .return, .crEssay .notes summary i, .crEssay .tip {display: none !important}
+  .crEssay article, .crEssay .inner {font-size: 11pt}
+  .crEssay .entry {break-inside: avoid}
+  .crEssay .chapter h2, .crEssay .notes summary {break-after: avoid}
+}
+
+/* 제목의 위치와 서체는 고정하고 회색 농도만 바꿉니다. */
+.crEssay .wordTitle {color: #808080}
+.crEssay .wordTitle .wordToggle {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-block;
+  position: relative;
+  vertical-align: baseline;
+  overflow: visible;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  white-space: nowrap;
+  color: #808080;
+  border-radius: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.crEssay .wordTitle .wordToggle[aria-pressed="true"] {color: #333333}
+.crEssay .wordTitle .wordToggle:focus-visible {
+  outline: 2px solid #626262;
+  outline-offset: 1px;
+  border-radius: 2px;
+}
+.crEssay .wordTitle .wordToggle::after {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .crEssay .wordToggle, .crEssay .chapter [data-word] {transition: color 160ms ease-out}
+}
+@media (forced-colors: active) {
+  .crEssay .wordToggle[aria-pressed="true"] {text-decoration: underline; text-underline-offset: .2em}
+}
+
+.crEssay article.show-language .chapter [data-word="language"] {color: #1263ce}
+@media (forced-colors: active) { .crEssay article.show-language .chapter [data-word="language"] {text-decoration: underline; text-underline-offset: .16em} }
+.crEssay article.show-relation .chapter [data-word="relation"] {color: #c3363e}
+@media (forced-colors: active) { .crEssay article.show-relation .chapter [data-word="relation"] {text-decoration: underline; text-underline-offset: .16em} }
+.crEssay article.show-order .chapter [data-word="order"] {color: #0b7c40}
+@media (forced-colors: active) { .crEssay article.show-order .chapter [data-word="order"] {text-decoration: underline; text-underline-offset: .16em} }
